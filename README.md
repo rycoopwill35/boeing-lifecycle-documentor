@@ -6,7 +6,21 @@ bundled in the package.
 
 Requires Python 3.11 or later.
 
-## Install and set up
+## Run from this repo
+
+From the repository root:
+
+```sh
+uv sync
+uv run bld --help
+uv run bld setup --dry-run
+uv run bld setup
+```
+
+`--dry-run` previews changes. `setup` adds the files to the current repository.
+To set up another repo, use `uv run bld setup /path/to/repository`.
+
+## Install from PyPI
 
 Once published to PyPI, install into your Python environment and run these
 commands from the target repository's root:
@@ -38,6 +52,3 @@ specifications use the repository's configured output location.
 
 Repository setup is implemented. Kiro integration and the `scan`, `generate`,
 `check`, and `run` commands are planned.
-
-Before the PyPI release, install from the toolkit checkout with
-`python -m pip install .`. Use `bld --help` to see available commands.
