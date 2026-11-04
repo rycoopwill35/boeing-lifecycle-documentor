@@ -8,6 +8,11 @@ Requires Python 3.11 or later.
 
 ## Run from this repo
 
+### If uv not installed on windows
+```sh
+winget install --id=astral-sh.uv -e
+``
+
 From the repository root:
 
 ```sh
