@@ -27,8 +27,8 @@ class WorkspaceSetupTests(unittest.TestCase):
             self.assertEqual(manifest["status"], "not_scanned")
             self.assertEqual(manifest["files"], [])
             self.assertIn(root.name, (root / ".kiro/steering/bld-repository.md").read_text())
-            self.assertTrue((root / "Test_Specifications").is_dir())
-            self.assertEqual(len(report.created), 5)
+            self.assertFalse((root / "Test_Specifications").exists())
+            self.assertEqual(len(report.created), 4)
 
     def test_rerun_preserves_user_edits_and_existing_instructions(self):
         with TemporaryDirectory() as temporary:
@@ -45,7 +45,7 @@ class WorkspaceSetupTests(unittest.TestCase):
             report = setup_repository(root)
 
             self.assertFalse(report.created)
-            self.assertEqual(len(report.preserved), 5)
+            self.assertEqual(len(report.preserved), 4)
             self.assertEqual(config.read_text(), "User-edited configuration\n")
             self.assertEqual(existing.read_text(), "Team instructions\n")
             self.assertEqual(json.loads(manifest.read_text())["status"], "scanned")
@@ -54,8 +54,21 @@ class WorkspaceSetupTests(unittest.TestCase):
         with TemporaryDirectory() as temporary:
             root = Path(temporary)
             report = setup_repository(root, dry_run=True)
-            self.assertEqual(len(report.created), 5)
+            self.assertEqual(len(report.created), 4)
             self.assertEqual(list(root.iterdir()), [])
+
+    def test_setup_leaves_existing_specifications_untouched(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            output = root / "Test_Specifications"
+            output.mkdir()
+            draft = output / "existing.md"
+            draft.write_text("Existing reviewed draft\n")
+
+            setup_repository(root)
+
+            self.assertEqual(list(output.iterdir()), [draft])
+            self.assertEqual(draft.read_text(), "Existing reviewed draft\n")
 
     def test_rejects_missing_target_without_creating_it(self):
         with TemporaryDirectory() as temporary:

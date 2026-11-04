@@ -25,8 +25,4 @@ namespaces = true
 version = {attr = "boeing_lifecycle_documentor.__version__"}
 
 [tool.setuptools.package-data]
-boeing_lifecycle_documentor = [
-    "resources/rules/*.md",
-    "resources/templates/*.md",
-    "resources/templates/*.yaml",
-]
+"*" = ["*.md", "*.yaml"]

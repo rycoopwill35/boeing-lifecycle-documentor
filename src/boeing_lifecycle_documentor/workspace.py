@@ -40,7 +40,6 @@ def _starter_files(repository: Path) -> dict[Path, str]:
         Path("spec-config.yaml"): yaml.safe_dump(config, sort_keys=False),
         Path(".kiro/steering/bld-core.md"): _resource("rules", "core.md"),
         Path(".kiro/steering/bld-repository.md"): guidance,
-        Path("Test_Specifications/.gitkeep"): "",
         Path("spec-coverage.json"): json.dumps(coverage, indent=2) + "\n",
     }
 
