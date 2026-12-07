@@ -21,9 +21,12 @@ def build_parser() -> argparse.ArgumentParser:
     setup.add_argument("repository", nargs="?", type=Path, default=Path.cwd())
     setup.add_argument("--dry-run", action="store_true", help="Preview without writing files.")
 
-    check = commands.add_parser("check", help="Check requirement and test links in a BLD draft.")
+    check = commands.add_parser("check", help="Check a BLD test specification and its requirement links.")
     check.add_argument("repository", nargs="?", type=Path, default=Path.cwd())
-    check.add_argument("--spec", required=True, type=Path, help="Draft path relative to the repository.")
+    check.add_argument(
+        "--spec", required=True, type=Path,
+        help="Test spec (.tc.md) or combined draft path relative to the repository.",
+    )
 
     for name, description in (
         ("scan", "Inventory source coverage"),
@@ -48,7 +51,7 @@ def main(argv: list[str] | None = None) -> int:
             for issue in issues:
                 print(issue, file=sys.stderr)
             return 1
-        print(f"{args.spec}: requirement and test links passed.")
+        print(f"{args.spec}: specification checks passed.")
         return 0
 
     if args.command != "setup":
