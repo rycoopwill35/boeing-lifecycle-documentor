@@ -53,6 +53,20 @@ Existing files are preserved. Review the settings and local guidance after
 setup. Templates and examples stay in the installed package; future generated
 specifications use the repository's configured output location.
 
+## Drafting a specification
+
+For a guided run, give your model the installed shared and repository steering,
+the pinned source subset, and the
+[specification template](src/boeing_lifecycle_documentor/resources/templates/specification.md).
+The [Xen Arm64 pilot](src/boeing_lifecycle_documentor/resources/examples/xen/arm64/ticks-to-ns.md)
+shows the HLR, LLR, test cases, and source coverage for one function. Review the
+draft against the pinned source before delivery and preserve the original model
+output alongside any human-edited version.
+
+For repositories set up earlier, review the changes to
+[shared steering](src/boeing_lifecycle_documentor/resources/rules/core.md) and
+merge the updated rules into the existing `.kiro/steering/bld-core.md`.
+
 ## Status
 
 Repository setup is implemented. Kiro integration and the `scan`, `generate`,

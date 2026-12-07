@@ -4,29 +4,49 @@ inclusion: always
 
 # Lifecycle specification rules
 
-Produce reviewable, source-derived requirements and proposed test specifications.
-These are draft artifacts; source behavior does not establish intended behavior
-or compliance with an external standard.
+Produce source-derived high-level requirements (HLRs), low-level requirements
+(LLRs), and proposed test cases for the agreed source subset. Treat the results
+as drafts for human review.
 
-- Inspect the current implementation, relevant declarations and dependencies,
-  callers, and build/configuration guards before describing behavior.
-- Trace every requirement to repository-relative source paths and exact symbols.
-  Verify any line numbers against the current checkout.
-- Give each atomic requirement a stable, unique ID, a trigger or precondition,
-  and one measurable obligation using "shall". Preserve IDs when updating drafts.
-- Give each proposed test a stable ID, linked requirement IDs, a method,
-  preconditions, ordered steps, and an explicit expected result. Every requirement
-  needs a proposed test; every test must identify its requirements.
-- Mark unexecuted tests "Proposed — not run". Claim execution only with recorded
-  commands, configuration, environment, results, and evidence locations.
-- Record assumptions, unresolved dependencies, configuration-specific behavior,
-  suspected discrepancies, and coverage gaps explicitly. Do not infer guarantees
-  from names or comments alone.
+## Requirements and source traceability
+
+- Record the inspected revision (including any local changes), the source
+  ranges in scope, relevant callers and dependencies, and build conditions.
+  List unsupported behavior and unresolved evidence as gaps.
+- Derive LLRs from the implementation, then group them into HLRs that state
+  observable software capabilities. Keep system requirements outside scope.
+- Name the software component in an HLR. Include a function name only when
+  the interface itself is required. Put steps, mechanisms and parameter
+  handling in LLRs.
+- Name the function or other implementation element in an LLR. State the
+  conditions that trigger the behavior. Name a helper or macro when the
+  mechanism matters. Use "in the order listed" when sequence is required
+  and start each step with an action verb.
+- Give each requirement one measurable obligation using "shall" and a stable,
+  unique ID. Keep explanations in notes and preserve IDs across revisions.
+- Link each LLR to one HLR. Flag any parentless requirement as derived and
+  provide its justification for review. Record missing system-requirement
+  inputs for HLRs instead of inventing parent IDs.
+- Cite repository-relative paths, exact symbols and verified line ranges.
+  Map every in-scope code line to a requirement and list any unmapped lines
+  as gaps. Distinguish implementation in scope from supporting evidence.
+
+## Test cases and review
+
+- Link each test case to exactly one HLR or LLR. Give every requirement at
+  least one test case.
+- Give each case a stable ID, purpose, test method, assumptions, constraints,
+  preconditions, procedure and measurable pass/fail criteria. Define the
+  expected outcome from the requirement. Use input partitions and sub-cases
+  where appropriate, including boundary and robustness cases when supported
+  by the requirement.
+- Mark unexecuted tests "Proposed — not run". Claim execution only with
+  recorded commands, configuration, environment, results and evidence.
+- Keep the original model output. If a human edits it for correctness, save
+  the edited copy separately and label the original and reviewed versions.
 - Keep source, build, and configuration files unchanged during generation unless
   the user separately requests those changes. Write only to the configured
   specification output location.
 
-Use the repository guidance and the output template supplied for the generation
-task. If no template is supplied, identify it as a missing prerequisite. Report
-incomplete analysis clearly rather than inventing behavior, harnesses, commands,
-or results.
+Use the repository guidance and the supplied output template when available.
+Report incomplete analysis and missing test prerequisites explicitly.
