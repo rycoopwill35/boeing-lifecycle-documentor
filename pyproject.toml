@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boeing-lifecycle-documentor"
+dynamic = ["version"]
+description = "Reusable tooling for source-derived requirements and test specifications."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+bld = "boeing_lifecycle_documentor.cli:main"
+
+[project.urls]
+Repository = "https://github.com/rycoopwill35/boeing-lifecycle-documentor"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["boeing_lifecycle_documentor*"]
+namespaces = true
+
+[tool.setuptools.dynamic]
+version = {attr = "boeing_lifecycle_documentor.__version__"}
+
+[tool.setuptools.package-data]
+"*" = ["*.md", "*.yaml"]

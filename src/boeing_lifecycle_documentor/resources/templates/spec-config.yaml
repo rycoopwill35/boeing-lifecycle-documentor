@@ -1,0 +1,21 @@
+# Starter configuration. Review source scope and build context before generation.
+schema_version: 1
+toolkit_version: "{{ toolkit_version }}"
+
+source:
+  include:
+    - "**/*.c"
+    - "**/*.h"
+    - "**/*.S"
+    - "**/*.py"
+  exclude:
+    - ".git/**"
+    - ".venv/**"
+    - "build/**"
+    - "dist/**"
+    - "Test_Specifications/**"
+    - ".kiro/**"
+
+output:
+  directory: "Test_Specifications"
+  coverage_file: "spec-coverage.json"
