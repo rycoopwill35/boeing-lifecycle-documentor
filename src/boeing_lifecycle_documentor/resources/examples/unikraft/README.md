@@ -15,8 +15,9 @@ Source snapshot: `12a4795f4276ddf997ffbda3f5d434b27ad33de2`.
 
 Source paths, line references, output locations, and task instructions in these
 documents describe the original Unikraft workspace. Verify them against the
-current target checkout before reuse. Related steering is preserved under
-`resources/profiles/unikraft/steering/`.
+current target checkout before reuse. The
+[original steering files](https://github.com/rycoopwill35/unikraft/tree/12a4795f4276ddf997ffbda3f5d434b27ad33de2/.kiro/steering)
+are in the Unikraft fork at the same source snapshot.
 
 Generic setup does not copy these examples into target repositories. New
 generation tasks should use the shared specification template and the target's

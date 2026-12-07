@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 from . import __version__
+from .specification import check_specification
 from .workspace import setup_repository
 
 
@@ -20,10 +21,13 @@ def build_parser() -> argparse.ArgumentParser:
     setup.add_argument("repository", nargs="?", type=Path, default=Path.cwd())
     setup.add_argument("--dry-run", action="store_true", help="Preview without writing files.")
 
+    check = commands.add_parser("check", help="Check requirement and test links in a BLD draft.")
+    check.add_argument("repository", nargs="?", type=Path, default=Path.cwd())
+    check.add_argument("--spec", required=True, type=Path, help="Draft path relative to the repository.")
+
     for name, description in (
         ("scan", "Inventory source coverage"),
         ("generate", "Generate specification drafts through Kiro"),
-        ("check", "Validate generated specifications"),
         ("run", "Run the complete workflow"),
     ):
         command = commands.add_parser(name, help=f"Planned: {description.lower()}.")
@@ -34,6 +38,19 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command == "check":
+        try:
+            issues = check_specification(args.repository, args.spec)
+        except (OSError, ValueError) as error:
+            print(f"bld check: {error}", file=sys.stderr)
+            return 1
+        if issues:
+            for issue in issues:
+                print(issue, file=sys.stderr)
+            return 1
+        print(f"{args.spec}: requirement and test links passed.")
+        return 0
+
     if args.command != "setup":
         print(
             f"bld {args.command}: not implemented in this starter. "
@@ -57,5 +74,5 @@ def main(argv: list[str] | None = None) -> int:
         print("Dry run complete; no files changed.")
     else:
         print("Setup complete. Review spec-config.yaml and the repository guidance.")
-        print("Setup does not scan coverage. Generation and Kiro integration are pending.")
+        print("Open the target repository in Kiro to draft a specification, then run bld check.")
     return 0

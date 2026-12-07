@@ -34,7 +34,8 @@ as drafts for human review.
 ## Test cases and review
 
 - Link each test case to exactly one HLR or LLR. Give every requirement at
-  least one test case.
+  least one directly linked test case. Check HLRs and LLRs separately.
+  A test linked to an LLR does not count as a test linked to its parent HLR.
 - Give each case a stable ID, purpose, test method, assumptions, constraints,
   preconditions, procedure and measurable pass/fail criteria. Define the
   expected outcome from the requirement. Use input partitions and sub-cases
@@ -48,5 +49,8 @@ as drafts for human review.
   the user separately requests those changes. Write only to the configured
   specification output location.
 
-Use the repository guidance and the supplied output template when available.
+Read the installed `.kiro/bld-specification.md` before generating. Keep its
+HLR, LLR, and TC headings and the exact relationship field labels so that
+`bld check` can verify the draft. Before saving, check the links in both
+directions and confirm that every requirement has its own linked test.
 Report incomplete analysis and missing test prerequisites explicitly.

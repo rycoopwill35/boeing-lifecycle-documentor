@@ -33,7 +33,8 @@ The `function` function shall [one testable implementation behavior].
 
 **Source evidence:** `path/to/source.c` · `function` · lines N–M
 
-<!-- Flag and justify any parentless LLR for review. -->
+<!-- For a justified parentless LLR, use **Parent HLR:** Derived and add a
+     **Derivation:** field explaining its existence. -->
 
 ## Test cases
 

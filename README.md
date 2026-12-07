@@ -45,23 +45,26 @@ Setup adds:
 ```text
 .kiro/steering/bld-core.md        # Shared instructions
 .kiro/steering/bld-repository.md  # Local guidance
+.kiro/bld-specification.md      # Output template
 spec-config.yaml                 # Repository settings
 spec-coverage.json               # Coverage tracking
 ```
 
 Existing files are preserved. Review the settings and local guidance after
-setup. Templates and examples stay in the installed package; future generated
-specifications use the repository's configured output location.
+setup. Generated specifications use the configured output directory.
 
 ## Drafting a specification
 
-For a guided run, give your model the installed shared and repository steering,
-the pinned source subset, and the
-[specification template](src/boeing_lifecycle_documentor/resources/templates/specification.md).
-The [Xen Arm64 pilot](src/boeing_lifecycle_documentor/resources/examples/xen/arm64/ticks-to-ns.md)
-shows the HLR, LLR, test cases, and source coverage for one function. Review the
-draft against the pinned source before delivery and preserve the original model
-output alongside any human-edited version.
+Open the target repository in Kiro and paste the
+[generation prompt](docs/generation-prompts.md). Check its output from this
+repository with:
+
+```sh
+uv run bld check /path/to/repository --spec Test_Specifications/draft.md
+```
+
+The check verifies requirement and test links. Review the behavior and expected
+results against the source before delivery.
 
 For repositories set up earlier, review the changes to
 [shared steering](src/boeing_lifecycle_documentor/resources/rules/core.md) and
@@ -69,5 +72,5 @@ merge the updated rules into the existing `.kiro/steering/bld-core.md`.
 
 ## Status
 
-Repository setup is implemented. Kiro integration and the `scan`, `generate`,
-`check`, and `run` commands are planned.
+Repository setup and traceability checking are implemented. Generation runs
+through a Kiro chat. The `scan`, `generate`, and `run` commands are planned.
